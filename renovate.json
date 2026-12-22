@@ -1,4 +1,5 @@
 {
+  "extends": ["helpers:pinGitHubActionDigests"],
   "customManagers": [
     {
       "customType": "regex",
