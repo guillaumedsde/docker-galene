@@ -1,5 +1,11 @@
 {
   "extends": ["helpers:pinGitHubActionDigests"],
+  "packageRules": [
+    {
+      "matchManagers": ["dockerfile"],
+      "pinDigests": true
+    }
+  ],
   "customManagers": [
     {
       "customType": "regex",

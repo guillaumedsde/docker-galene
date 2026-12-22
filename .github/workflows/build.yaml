@@ -13,6 +13,7 @@ jobs:
       packages: write # to publish Docker image to GHCR #FIXME
     with:
       output: image
+      source-date-epoch: commit
       push: ${{ github.event_name != 'pull_request' }}
       platforms: linux/amd64
       cache: true

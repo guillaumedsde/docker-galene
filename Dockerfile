@@ -9,7 +9,7 @@ ARG CGO_ENABLED=0
 ARG GOCACHE=/gocache
 
 RUN --mount=type=cache,uid=1000,gid=1000,target=/gocache \
-    go build -ldflags='-s -w'
+    go build -trimpath -ldflags='-s -w'
 
 FROM scratch
 
