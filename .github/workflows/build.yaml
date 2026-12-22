@@ -26,3 +26,36 @@ jobs:
         - registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+
+  sign:
+    needs: build
+    if: ${{ github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write # keyless cosign signing with the GitHub OIDC token
+      packages: write # to push the signature tag to GHCR
+    steps:
+      - name: Install cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Log in to ghcr.io
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Resolve image reference
+        env:
+          DIGEST: ${{ needs.build.outputs.digest }}
+        run: |
+          image="ghcr.io/$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')@${DIGEST}"
+          echo "IMAGE=${image}" >> "$GITHUB_ENV"
+          echo "IDENTITY_REGEXP=^https://github.com/${{ github.repository }}/\.github/workflows/build\.yaml@refs/heads/main$" >> "$GITHUB_ENV"
+
+      - name: Sign image
+        run: cosign sign --yes "${IMAGE}"
+
+      - name: Verify signature
+        run: |
+          cosign verify \
+            --certificate-identity-regexp "${IDENTITY_REGEXP}" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            "${IMAGE}"
