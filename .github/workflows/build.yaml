@@ -14,7 +14,7 @@ jobs:
     with:
       output: image
       source-date-epoch: commit
-      push: ${{ github.event_name != 'pull_request' }}
+      push: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
       platforms: linux/amd64
       cache: true
       cache-mode: "max"
@@ -33,7 +33,7 @@ jobs:
 
   sign:
     needs: build
-    if: ${{ github.event_name != 'pull_request' }}
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
