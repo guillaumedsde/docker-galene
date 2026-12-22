@@ -3,10 +3,13 @@
   "customManagers": [
     {
       "customType": "regex",
-      "fileMatch": ["(^|/)Dockerfile[^/]*$"],
+      "fileMatch": ["(^|/)\\.github/workflows/build\\.ya?ml$"],
       "matchStrings": [
-        "ADD\\s+(?:--\\S+\\s+)*(?<packageName>https?://\\S+?\\.git)#(?<currentDigest>[0-9a-f]{7,40})"
+        "GALENE_COMMIT=(?<currentDigest>[0-9a-f]{40})\\b",
+        "type=raw,value=(?<currentDigest>[0-9a-f]{40})\\b"
       ],
+      "depNameTemplate": "jech/galene",
+      "packageNameTemplate": "https://github.com/jech/galene.git",
       "datasourceTemplate": "git-refs",
       "currentValueTemplate": "master"
     }

@@ -3,7 +3,8 @@ FROM golang:1-alpine AS build
 USER 1000
 WORKDIR /galene
 
-ADD https://github.com/jech/galene.git#a625c003292fedcbeac1cedf26c78829870ffeba /galene
+ARG GALENE_COMMIT
+ADD https://github.com/jech/galene.git#${GALENE_COMMIT} /galene
 ARG CGO_ENABLED=0
 ARG GOCACHE=/gocache
 
