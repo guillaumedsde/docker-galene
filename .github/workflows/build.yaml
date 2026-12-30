@@ -20,11 +20,11 @@ jobs:
       cache-mode: "max"
       meta-images: ghcr.io/${{ github.repository }}
       build-args: |
-        GALENE_COMMIT=802197eb41b69cf0729f21ebff620c91aad5ab1a
+        GALENE_COMMIT=d79d3b368bcbe492f1aa9f59ea182138e09447ae
       meta-tags: |
         type=ref,event=branch
         type=ref,event=pr
-        type=raw,value=802197eb41b69cf0729f21ebff620c91aad5ab1a
+        type=raw,value=d79d3b368bcbe492f1aa9f59ea182138e09447ae
     secrets:
       registry-auths: |
         - registry: ghcr.io
